@@ -1,0 +1,39 @@
+Windows Registry Editor Version 5.00
+
+; Deletes every registry key Sawbuck uses, for testing a first-run state.
+;
+; Run as administrator: the HKLM keys below need it, and regedit will stop at
+; the first key it cannot open.
+;
+; The leading '-' on a key name means "delete this key and everything under
+; it". Only the Sawbuck keys are named; the parent Alex313031 key is left
+; alone in case anything else of yours lives there.
+;
+; Two of these keys belong to the installer, not just to the running program:
+;   HKCU\...\Sawbuck            holds the 'installed' value, which is the
+;                               ShortcutComponent's KeyPath
+;   HKLM\...\Sawbuck\Providers  is created by ProviderRegistryComponent with
+;                               Action='createAndRemoveOnUninstall'
+; so after importing this, MSI believes those components are broken. Running
+; the .msi again, or 'msiexec /fa {ProductCode}', puts them back -- which is
+; one way to get the provider list without reinstalling. Sawbuck itself also
+; rewrites the provider defaults on its own when it runs elevated.
+;
+; Not touched, deliberately: the Add/Remove Programs entry under
+; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{ProductCode} and
+; the rest of the MSI's own bookkeeping. Deleting those leaves an install
+; that cannot be uninstalled or upgraded.
+
+; Settings: window position, column order and widths for all three list
+; views, symbol path, include/exclude filters, filter values.
+[-HKEY_CURRENT_USER\Software\Alex313031\Sawbuck]
+
+; Per-provider log levels and enable flags, HKLM provider names and their
+; default_level/default_flags. The 64-bit view, which is what a 64-bit
+; Sawbuck.exe and the x64 .msi use.
+[-HKEY_LOCAL_MACHINE\Software\Alex313031\Sawbuck]
+
+; The same keys in the 32-bit view, which is where a 32-bit Sawbuck.exe and
+; the x86 .msi actually write when Windows is 64-bit. Harmless to leave in
+; this file on 32-bit Windows -- the key is simply absent.
+[-HKEY_LOCAL_MACHINE\Software\WOW6432Node\Alex313031\Sawbuck]
