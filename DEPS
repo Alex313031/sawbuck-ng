@@ -170,7 +170,7 @@ vars = {
 
   # See note 4 above. Roll this by hand, to the commit a winwrap release tag
   # points at, after checking Sawbuck still builds and runs against it.
-  'winwrap_revision': '1f5e3f0561e0e0deefb6727e3893918a38903bd8',  # 0.5.2
+  'winwrap_revision': '0159eb2a3ef0e485e54860deab3f3ac95f13f739',  # 0.5.9
 }
 
 # Only these hosts are allowed for dependencies in this DEPS file.
